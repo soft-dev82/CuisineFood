@@ -54,7 +54,7 @@ export async function POST(request: Request) {
 
     const parsed = await parseBody(request, validateCouponSchema);
     if (parsed instanceof NextResponse) return parsed;
-    const { code, items, phone } = parsed;
+    const { code, items, phone, orderType } = parsed;
 
     const resolution = await resolveOrderItems(items);
     if (!resolution.ok) {
@@ -65,9 +65,12 @@ export async function POST(request: Request) {
     const session = await auth();
     const customerKey = getCustomerKey(session?.user?.id, phone);
 
-    const result = await findValidCoupon(code, resolvedItems, customerKey);
+    const result = await findValidCoupon(code, resolvedItems, customerKey, { orderType });
     if (!result.ok) {
-      return NextResponse.json({ error: result.error }, { status: 400 });
+      // 404 only when the code doesn't exist — the cart then tries it as a
+      // gift card. A real coupon that fails a rule stays 400 so its reason
+      // ("Minimum order…", "first-time customers only"…) reaches the customer.
+      return NextResponse.json({ error: result.error }, { status: result.notFound ? 404 : 400 });
     }
 
     const discountAmount = calcDiscountAmount(result.eligibleSubtotal, result.coupon);

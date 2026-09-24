@@ -91,7 +91,7 @@ export default function OffersToolbar({
         />
       </div>
 
-      <div className="flex items-center justify-between gap-2.5 md:justify-start">
+      <div className="flex min-w-0 items-center gap-2.5 md:justify-start">
         <FilterMenu
           className="shrink-0"
           surface="white"
@@ -106,9 +106,9 @@ export default function OffersToolbar({
         <button
           type="button"
           onClick={() => setCreating(true)}
-          className={`flex h-10 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[linear-gradient(93.36deg,#FF9540_0%,#FF70C6_145.78%)] px-4 font-sora text-[14px] font-semibold leading-none text-white transition-opacity hover:opacity-90 min-[480px]:h-[50px] min-[480px]:text-[16px] ${FOCUS_RING}`}
+          className={`flex h-10 min-w-0 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[linear-gradient(93.36deg,#FF9540_0%,#FF70C6_145.78%)] px-3 font-sora text-[13px] font-semibold leading-none text-white transition-opacity hover:opacity-90 min-[380px]:gap-2 min-[380px]:px-4 min-[380px]:text-[14px] min-[480px]:h-[50px] min-[480px]:text-[16px] md:flex-none ${FOCUS_RING}`}
         >
-          <Plus className="h-5 w-5 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+          <Plus className="h-4 w-4 shrink-0 min-[380px]:h-5 min-[380px]:w-5" strokeWidth={1.5} aria-hidden="true" />
           Create Offer
         </button>
       </div>
